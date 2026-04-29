@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">État Civil</string>
+    <string name="app_description">Demandes d\'actes de naissance en ligne</string>
+    <string name="login">Se connecter</string>
+    <string name="register">S\'inscrire</string>
+    <string name="logout">Se déconnecter</string>
+    <string name="email">Adresse email</string>
+    <string name="password">Mot de passe</string>
+    <string name="submit">Soumettre</string>
+    <string name="loading">Chargement...</string>
+    <string name="error_generic">Une erreur est survenue</string>
+    <string name="error_network">Vérifiez votre connexion internet</string>
+    <string name="success_request">Demande soumise avec succès</string>
+    <string name="confirm">Confirmer</string>
+    <string name="cancel">Annuler</string>
+    <string name="validate">Valider</string>
+    <string name="reject">Rejeter</string>
+    <string name="no_requests">Aucune demande pour le moment</string>
+</resources>

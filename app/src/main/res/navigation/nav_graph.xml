@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/nav_graph"
+    app:startDestination="@id/loginFragment">
+
+    <!-- Auth -->
+    <fragment
+        android:id="@+id/loginFragment"
+        android:name="com.morocco.etatcivil.ui.auth.LoginFragment"
+        android:label="Connexion">
+        <action android:id="@+id/action_login_to_dashboard"
+            app:destination="@id/dashboardFragment"
+            app:popUpTo="@id/loginFragment"
+            app:popUpToInclusive="true" />
+        <action android:id="@+id/action_login_to_register"
+            app:destination="@id/registerFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/registerFragment"
+        android:name="com.morocco.etatcivil.ui.auth.RegisterFragment"
+        android:label="Inscription">
+        <action android:id="@+id/action_register_to_dashboard"
+            app:destination="@id/dashboardFragment"
+            app:popUpTo="@id/loginFragment"
+            app:popUpToInclusive="true" />
+    </fragment>
+
+    <!-- Citizen -->
+    <fragment
+        android:id="@+id/dashboardFragment"
+        android:name="com.morocco.etatcivil.ui.citizen.DashboardFragment"
+        android:label="Tableau de bord">
+        <action android:id="@+id/action_dashboard_to_login"
+            app:destination="@id/loginFragment"
+            app:popUpTo="@id/dashboardFragment"
+            app:popUpToInclusive="true" />
+        <action android:id="@+id/action_dashboard_to_newRequest"
+            app:destination="@id/newRequestFragment" />
+        <action android:id="@+id/action_dashboard_to_requestsList"
+            app:destination="@id/requestsListFragment" />
+        <action android:id="@+id/action_dashboard_to_requestDetail"
+            app:destination="@id/requestDetailFragment" />
+        <action android:id="@+id/action_dashboard_to_admin"
+            app:destination="@id/adminDashboardFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/newRequestFragment"
+        android:name="com.morocco.etatcivil.ui.citizen.NewRequestFragment"
+        android:label="Nouvelle demande" />
+
+    <fragment
+        android:id="@+id/requestsListFragment"
+        android:name="com.morocco.etatcivil.ui.citizen.RequestsListFragment"
+        android:label="Mes demandes">
+        <action android:id="@+id/action_requestsList_to_requestDetail"
+            app:destination="@id/requestDetailFragment" />
+        <action android:id="@+id/action_requestsList_to_newRequest"
+            app:destination="@id/newRequestFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/requestDetailFragment"
+        android:name="com.morocco.etatcivil.ui.citizen.RequestDetailFragment"
+        android:label="Détail de la demande" />
+
+    <!-- Admin -->
+    <fragment
+        android:id="@+id/adminDashboardFragment"
+        android:name="com.morocco.etatcivil.ui.admin.AdminDashboardFragment"
+        android:label="Administration">
+        <action android:id="@+id/action_admin_to_adminDetail"
+            app:destination="@id/adminRequestDetailFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/adminRequestDetailFragment"
+        android:name="com.morocco.etatcivil.ui.admin.AdminRequestDetailFragment"
+        android:label="Traitement" />
+
+</navigation>

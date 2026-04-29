@@ -1,0 +1,98 @@
+# Fastlane configuration for EtatCivil Android app
+# Run: bundle exec fastlane <lane_name>
+
+default_platform(:android)
+
+platform :android do
+
+  desc "Run all unit tests"
+  lane :test do
+    gradle(
+      task: "test",
+      flags: "--stacktrace"
+    )
+  end
+
+  desc "Run lint checks"
+  lane :lint do
+    gradle(task: "lint")
+  end
+
+  desc "Build debug APK"
+  lane :build_debug do
+    gradle(
+      task: "assemble",
+      build_type: "Debug"
+    )
+    puts "Debug APK built: #{lane_context[SharedValues::GRADLE_APK_OUTPUT_PATH]}"
+  end
+
+  desc "Build and sign release APK"
+  lane :build_release do
+    gradle(
+      task: "assemble",
+      build_type: "Release",
+      properties: {
+        "android.injected.signing.store.file" => ENV["KEYSTORE_PATH"],
+        "android.injected.signing.store.password" => ENV["STORE_PASSWORD"],
+        "android.injected.signing.key.alias" => ENV["KEY_ALIAS"],
+        "android.injected.signing.key.password" => ENV["KEY_PASSWORD"]
+      }
+    )
+  end
+
+  desc "Build AAB for Play Store submission"
+  lane :build_bundle do
+    gradle(
+      task: "bundle",
+      build_type: "Release",
+      properties: {
+        "android.injected.signing.store.file" => ENV["KEYSTORE_PATH"],
+        "android.injected.signing.store.password" => ENV["STORE_PASSWORD"],
+        "android.injected.signing.key.alias" => ENV["KEY_ALIAS"],
+        "android.injected.signing.key.password" => ENV["KEY_PASSWORD"]
+      }
+    )
+  end
+
+  desc "Deploy to Play Store internal track"
+  lane :deploy_internal do
+    build_bundle
+    upload_to_play_store(
+      track: "internal",
+      aab: lane_context[SharedValues::GRADLE_AAB_OUTPUT_PATH],
+      skip_upload_metadata: true,
+      skip_upload_images: true,
+      skip_upload_screenshots: true
+    )
+  end
+
+  desc "Promote from internal to beta"
+  lane :promote_to_beta do
+    upload_to_play_store(
+      track: "internal",
+      track_promote_to: "beta",
+      skip_upload_changelogs: true
+    )
+  end
+
+  desc "Full CI pipeline: test + lint + build"
+  lane :ci do
+    test
+    lint
+    build_debug
+  end
+
+  desc "Full release pipeline"
+  lane :release do
+    test
+    lint
+    build_bundle
+    deploy_internal
+  end
+
+  # Error handling
+  error do |lane, exception|
+    puts "Error in lane #{lane}: #{exception.message}"
+  end
+end

@@ -1,0 +1,16 @@
+rules_version = '2';
+service firebase.storage {
+  match /b/{bucket}/o {
+    match /cin_images/{fileName} {
+      // Only authenticated users can read/write their own CIN images
+      allow read: if request.auth != null &&
+        (fileName.matches('cin_' + request.auth.uid + '_.*') ||
+         firestore.get(/databases/(default)/documents/users/$(request.auth.uid)).data.isAdmin == true);
+
+      allow write: if request.auth != null &&
+        fileName.matches('cin_' + request.auth.uid + '_.*') &&
+        request.resource.size < 5 * 1024 * 1024 && // Max 5MB
+        request.resource.contentType.matches('image/.*');
+    }
+  }
+}

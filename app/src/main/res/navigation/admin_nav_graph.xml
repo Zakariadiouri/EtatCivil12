@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/admin_nav_graph"
+    app:startDestination="@id/adminDashboardFragment">
+
+    <fragment
+        android:id="@+id/adminDashboardFragment"
+        android:name="com.morocco.etatcivil.ui.admin.AdminDashboardFragment"
+        android:label="Panel Admin">
+        <action
+            android:id="@+id/action_adminDashboardFragment_to_adminDetailFragment"
+            app:destination="@id/adminDetailFragment"
+            app:enterAnim="@anim/slide_in_right"
+            app:exitAnim="@anim/slide_out_left" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/adminDetailFragment"
+        android:name="com.morocco.etatcivil.ui.admin.AdminDetailFragment"
+        android:label="Traiter la demande" />
+</navigation>

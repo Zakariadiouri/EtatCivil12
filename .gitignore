@@ -1,0 +1,30 @@
+*.iml
+.gradle
+/local.properties
+/.idea
+.DS_Store
+/build
+/captures
+.externalNativeBuild
+.cxx
+local.properties
+
+# Firebase — NEVER commit these
+google-services.json
+app/google-services.json
+
+# Signing
+*.keystore
+*.jks
+release.keystore
+
+# Fastlane secrets
+fastlane/google-play-key.json
+fastlane/report.xml
+fastlane/Preview.html
+fastlane/screenshots
+fastlane/test_output
+
+# Project exclude paths
+/app/build/
+/app/build/intermediates/javac/debug/classes/

@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/citizen_nav_graph"
+    app:startDestination="@id/dashboardFragment">
+
+    <fragment
+        android:id="@+id/dashboardFragment"
+        android:name="com.morocco.etatcivil.ui.citizen.DashboardFragment"
+        android:label="Tableau de bord">
+        <action
+            android:id="@+id/action_dashboardFragment_to_newDemandeFragment"
+            app:destination="@id/newDemandeFragment"
+            app:enterAnim="@anim/slide_in_right"
+            app:exitAnim="@anim/slide_out_left" />
+        <action
+            android:id="@+id/action_dashboardFragment_to_requestsListFragment"
+            app:destination="@id/requestsListFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/requestsListFragment"
+        android:name="com.morocco.etatcivil.ui.citizen.RequestsListFragment"
+        android:label="Mes demandes">
+        <action
+            android:id="@+id/action_requestsListFragment_to_newDemandeFragment"
+            app:destination="@id/newDemandeFragment"
+            app:enterAnim="@anim/slide_in_right"
+            app:exitAnim="@anim/slide_out_left" />
+        <action
+            android:id="@+id/action_requestsListFragment_to_requestDetailFragment"
+            app:destination="@id/requestDetailFragment"
+            app:enterAnim="@anim/slide_in_right"
+            app:exitAnim="@anim/slide_out_left" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/newDemandeFragment"
+        android:name="com.morocco.etatcivil.ui.citizen.NewDemandeFragment"
+        android:label="Nouvelle demande" />
+
+    <fragment
+        android:id="@+id/requestDetailFragment"
+        android:name="com.morocco.etatcivil.ui.citizen.RequestDetailFragment"
+        android:label="Détails de la demande" />
+</navigation>

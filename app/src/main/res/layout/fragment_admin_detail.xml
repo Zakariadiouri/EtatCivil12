@@ -1,0 +1,156 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/background">
+
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="vertical" android:padding="16dp">
+
+        <com.google.android.material.card.MaterialCardView
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            app:cardCornerRadius="12dp">
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:orientation="vertical" android:padding="20dp">
+
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:orientation="horizontal" android:gravity="center_vertical">
+                    <TextView android:id="@+id/tvNomComplet" android:layout_width="0dp"
+                        android:layout_height="wrap_content" android:layout_weight="1"
+                        android:text="Nom Prénom" android:textAppearance="@style/TextAppearance.Material3.HeadlineSmall" />
+                    <com.google.android.material.chip.Chip android:id="@+id/chipStatut"
+                        android:layout_width="wrap_content" android:layout_height="wrap_content"
+                        android:text="Statut" />
+                </LinearLayout>
+
+                <TextView android:id="@+id/tvEmail" android:layout_width="wrap_content"
+                    android:layout_height="wrap_content" android:text="email@example.com"
+                    android:textColor="@color/on_surface_variant" android:layout_marginTop="4dp" />
+                <TextView android:id="@+id/tvDateDemande" android:layout_width="wrap_content"
+                    android:layout_height="wrap_content" android:text="Date: —"
+                    android:textAppearance="@style/TextAppearance.Material3.BodySmall"
+                    android:textColor="@color/on_surface_variant" android:layout_marginTop="4dp" />
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+        <!-- Details -->
+        <com.google.android.material.card.MaterialCardView
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            app:cardCornerRadius="12dp" android:layout_marginTop="12dp">
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:orientation="vertical" android:padding="16dp">
+
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:text="Informations du demandeur"
+                    android:textAppearance="@style/TextAppearance.Material3.TitleSmall"
+                    android:layout_marginBottom="8dp" />
+
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:text="Date de naissance" android:textColor="@color/on_surface_variant"
+                    android:textSize="12sp" />
+                <TextView android:id="@+id/tvDateNaissance" android:layout_width="wrap_content"
+                    android:layout_height="wrap_content" android:text="—" android:layout_marginBottom="8dp" />
+
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:text="Lieu de naissance" android:textColor="@color/on_surface_variant"
+                    android:textSize="12sp" />
+                <TextView android:id="@+id/tvLieuNaissance" android:layout_width="wrap_content"
+                    android:layout_height="wrap_content" android:text="—" android:layout_marginBottom="8dp" />
+
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:text="Nom du père" android:textColor="@color/on_surface_variant"
+                    android:textSize="12sp" />
+                <TextView android:id="@+id/tvNomPere" android:layout_width="wrap_content"
+                    android:layout_height="wrap_content" android:text="—" android:layout_marginBottom="8dp" />
+
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:text="Nom de la mère" android:textColor="@color/on_surface_variant"
+                    android:textSize="12sp" />
+                <TextView android:id="@+id/tvNomMere" android:layout_width="wrap_content"
+                    android:layout_height="wrap_content" android:text="—" android:layout_marginBottom="8dp" />
+
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:text="CIN" android:textColor="@color/on_surface_variant" android:textSize="12sp" />
+                <TextView android:id="@+id/tvCin" android:layout_width="wrap_content"
+                    android:layout_height="wrap_content" android:text="—" android:layout_marginBottom="8dp" />
+
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:text="Copies demandées" android:textColor="@color/on_surface_variant"
+                    android:textSize="12sp" />
+                <TextView android:id="@+id/tvCopies" android:layout_width="wrap_content"
+                    android:layout_height="wrap_content" android:text="—" />
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+        <!-- CIN Image -->
+        <com.google.android.material.card.MaterialCardView
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            app:cardCornerRadius="12dp" android:layout_marginTop="12dp">
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:orientation="vertical" android:padding="16dp">
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:text="Image CIN" android:textAppearance="@style/TextAppearance.Material3.TitleSmall" />
+                <ImageView android:id="@+id/ivCin" android:layout_width="match_parent"
+                    android:layout_height="200dp" android:scaleType="centerCrop"
+                    android:layout_marginTop="8dp" android:visibility="gone"
+                    android:background="@drawable/bg_cin_preview"
+                    android:contentDescription="Image CIN" />
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+        <!-- Admin Actions -->
+        <com.google.android.material.card.MaterialCardView
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            app:cardCornerRadius="12dp" android:layout_marginTop="12dp"
+            app:strokeColor="@color/primary" app:strokeWidth="1dp">
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:orientation="vertical" android:padding="16dp">
+
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:text="Action administrative"
+                    android:textAppearance="@style/TextAppearance.Material3.TitleSmall"
+                    android:textColor="@color/primary" android:layout_marginBottom="12dp" />
+
+                <com.google.android.material.textfield.TextInputLayout
+                    style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
+                    android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:hint="Commentaire (optionnel)">
+                    <com.google.android.material.textfield.TextInputEditText
+                        android:id="@+id/etCommentaire"
+                        android:layout_width="match_parent" android:layout_height="wrap_content"
+                        android:minLines="2" android:inputType="textMultiLine" />
+                </com.google.android.material.textfield.TextInputLayout>
+
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:orientation="horizontal" android:layout_marginTop="12dp">
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnEnCours"
+                        style="@style/Widget.Material3.Button.OutlinedButton"
+                        android:layout_width="0dp" android:layout_height="wrap_content"
+                        android:layout_weight="1" android:text="En cours"
+                        android:layout_marginEnd="6dp" app:cornerRadius="8dp" />
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnValider"
+                        android:layout_width="0dp" android:layout_height="wrap_content"
+                        android:layout_weight="1" android:text="Valider"
+                        android:layout_marginEnd="6dp" app:cornerRadius="8dp"
+                        app:backgroundTint="@color/status_validated" />
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnRejeter"
+                        android:layout_width="0dp" android:layout_height="wrap_content"
+                        android:layout_weight="1" android:text="Rejeter"
+                        app:cornerRadius="8dp" app:backgroundTint="@color/status_rejected" />
+                </LinearLayout>
+
+                <ProgressBar android:id="@+id/progressBar" android:layout_width="wrap_content"
+                    android:layout_height="wrap_content" android:layout_gravity="center"
+                    android:visibility="gone" android:layout_marginTop="8dp" />
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+    </LinearLayout>
+</ScrollView>

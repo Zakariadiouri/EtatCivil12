@@ -1,0 +1,33 @@
+{
+  "_NOTE": "REPLACE THIS FILE with your real google-services.json from Firebase Console.",
+  "_INSTRUCTIONS": [
+    "1. Go to https://console.firebase.google.com",
+    "2. Create project 'etat-civil-maroc'",
+    "3. Add Android app with package: com.morocco.etatcivil",
+    "4. Download google-services.json and place it here",
+    "5. Enable: Authentication (Email/Password), Firestore, Storage",
+    "6. Deploy firestore.rules and storage.rules"
+  ],
+  "project_info": {
+    "project_number": "YOUR_PROJECT_NUMBER",
+    "project_id": "etat-civil-maroc",
+    "storage_bucket": "etat-civil-maroc.appspot.com"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:YOUR_PROJECT_NUMBER:android:YOUR_APP_ID",
+        "android_client_info": {
+          "package_name": "com.morocco.etatcivil"
+        }
+      },
+      "api_key": [{"current_key": "YOUR_API_KEY"}],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

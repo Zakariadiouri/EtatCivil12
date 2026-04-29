@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Launcher -->
+    <color name="ic_launcher_background">#C8102E</color>
+
+    <!-- Brand colors -->
+    <color name="primary">#C8102E</color>
+    <color name="on_primary">#FFFFFF</color>
+    <color name="secondary">#006233</color>
+    <color name="on_secondary">#FFFFFF</color>
+    <color name="background">#F5F5F5</color>
+    <color name="surface">#FFFFFF</color>
+    <color name="on_surface">#1C1B1F</color>
+    <color name="on_surface_variant">#49454F</color>
+    <color name="error">#B3261E</color>
+    <color name="divider">#E7E0EC</color>
+
+    <!-- Material3 md_theme aliases (for legacy layout files) -->
+    <color name="md_theme_primary">#C8102E</color>
+    <color name="md_theme_background">#F5F5F5</color>
+    <color name="md_theme_onSurfaceVariant">#49454F</color>
+
+    <!-- Status colors -->
+    <color name="status_pending">#FF8C00</color>
+    <color name="status_processing">#1976D2</color>
+    <color name="status_validated">#388E3C</color>
+    <color name="status_rejected">#D32F2F</color>
+</resources>

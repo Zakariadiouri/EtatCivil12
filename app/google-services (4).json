@@ -1,0 +1,39 @@
+{
+  "project_info": {
+    "project_number": "77508056048",
+    "project_id": "civile-projects",
+    "storage_bucket": "civile-projects.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:77508056048:android:1a8740a55aa77ceb140335",
+        "android_client_info": {
+          "package_name": "com.morocco.etatcivil"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "77508056048-m46030f6kifgacu2ku77h2as3m0dj1l2.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDc1jPYok2liYSjSXJGCeQiv_1UTca2sjY"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "77508056048-m46030f6kifgacu2ku77h2as3m0dj1l2.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
